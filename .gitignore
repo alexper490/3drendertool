@@ -1,0 +1,30 @@
+# --- CONFIDENTIAL: client files and anything derived from them. Never commit. ---
+samples/
+outputs/
+*.3dmbak
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Node (Prompt 3)
+node_modules/
+
+# Local config overrides (may name client files)
+sole2cad.local.toml
+
+# OS / editors
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+# generated synthetic fixtures (re-created by tests)
+tests/fixtures/generated/
+web/dist/

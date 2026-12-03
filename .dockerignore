@@ -1,0 +1,16 @@
+# never put client files or local outputs in an image
+samples/
+outputs/
+.venv/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+web/node_modules/
+web/dist/
+tests/
+tools/
+docs/img/
+.git/
+.claude/
+*.3dmbak
+sole2cad.local.toml

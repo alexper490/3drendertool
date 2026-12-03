@@ -1,0 +1,67 @@
+[project]
+name = "sole2cad"
+version = "0.1.0"
+description = "Turn footwear outsole tech packs and sketches into a verified spec and CAD starting geometry."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pydantic>=2.7",
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "opencv-python-headless>=4.9",
+    "scikit-image>=0.22",
+    "pillow>=10.3",
+    "tifffile>=2024.2.12",
+    "imagecodecs>=2024.1.1",
+    "pymupdf>=1.24",
+    "pytesseract>=0.3.10",
+    "cadquery>=2.4",
+    "ezdxf>=1.3",
+    "rhino3dm>=8.9",
+    "trimesh>=4.4",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "python-multipart>=0.0.9",
+    "anthropic>=0.40",
+]
+
+[project.optional-dependencies]
+heic = ["pillow-heif>=0.16"]
+
+[project.scripts]
+sole2cad = "sole2cad.cli:main"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.27",
+    "playwright>=1.45",
+    "pytest>=8",
+    "ruff>=0.5",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sole2cad"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# Scripts that run inside Rhino: editable PARAMETERS block sits above the imports on purpose,
+# and they stay plain-Python simple for designers.
+"src/sole2cad/export/templates/*.py" = ["E402", "B905", "UP031"]
+"tools/*.py" = ["E402", "B905", "UP031"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["slow: long-running tests (deselect with -m 'not slow')"]

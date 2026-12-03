@@ -1,0 +1,1628 @@
+{
+  "$defs": {
+    "Affine2D": {
+      "additionalProperties": false,
+      "description": "Maps source units (px or pt) to mm in the view's own frame.\n\nout_x = a*u + b*v + c ; out_y = d*u + e*v + f\nFor bottom views the frame is plan XY; for side views XZ; for sections the local (s, z).",
+      "properties": {
+        "a": {
+          "default": 1.0,
+          "title": "A",
+          "type": "number"
+        },
+        "b": {
+          "default": 0.0,
+          "title": "B",
+          "type": "number"
+        },
+        "c": {
+          "default": 0.0,
+          "title": "C",
+          "type": "number"
+        },
+        "d": {
+          "default": 0.0,
+          "title": "D",
+          "type": "number"
+        },
+        "e": {
+          "default": 1.0,
+          "title": "E",
+          "type": "number"
+        },
+        "f": {
+          "default": 0.0,
+          "title": "F",
+          "type": "number"
+        }
+      },
+      "title": "Affine2D",
+      "type": "object"
+    },
+    "Callout": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "raw_text": {
+          "title": "Raw Text",
+          "type": "string"
+        },
+        "source_file": {
+          "title": "Source File",
+          "type": "string"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "bbox": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Bbox",
+          "type": "array"
+        },
+        "units": {
+          "default": "px",
+          "enum": [
+            "px",
+            "pt"
+          ],
+          "title": "Units",
+          "type": "string"
+        },
+        "view_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "View Id"
+        },
+        "anchor": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Anchor"
+        },
+        "color": {
+          "default": "red",
+          "title": "Color",
+          "type": "string"
+        },
+        "method": {
+          "$ref": "#/$defs/Method",
+          "default": "ocr"
+        },
+        "ocr_confidence": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Ocr Confidence",
+          "type": "number"
+        },
+        "parsed": {
+          "$ref": "#/$defs/ParsedCallout"
+        },
+        "resolved_to": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resolved To"
+        },
+        "status": {
+          "default": "unresolved",
+          "enum": [
+            "resolved",
+            "unresolved",
+            "ambiguous"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "raw_text",
+        "source_file",
+        "bbox"
+      ],
+      "title": "Callout",
+      "type": "object"
+    },
+    "Dimension": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "location": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location"
+        },
+        "callout_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Callout Id"
+        }
+      },
+      "required": [
+        "kind",
+        "value"
+      ],
+      "title": "Dimension",
+      "type": "object"
+    },
+    "Logo": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "default": "logo",
+          "title": "Name",
+          "type": "string"
+        },
+        "position": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Position"
+        },
+        "size": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size"
+        },
+        "rotation_deg": {
+          "default": 0.0,
+          "title": "Rotation Deg",
+          "type": "number"
+        },
+        "polygon": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Polygon",
+          "type": "array"
+        },
+        "depth": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "status": {
+          "$ref": "#/$defs/Status",
+          "default": "estimated"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Provenance"
+          },
+          "title": "Provenance",
+          "type": "array"
+        }
+      },
+      "title": "Logo",
+      "type": "object"
+    },
+    "LugRegion": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "polygon": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Polygon",
+          "type": "array"
+        },
+        "inner_polygon": {
+          "anyOf": [
+            {
+              "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inner Polygon"
+        },
+        "kind": {
+          "default": "region",
+          "enum": [
+            "lug",
+            "pocket",
+            "region"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "depth": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "draft_angle_deg": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpecValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "zone": {
+          "anyOf": [
+            {
+              "enum": [
+                "heel",
+                "midfoot",
+                "forefoot"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zone"
+        },
+        "group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group"
+        },
+        "area_mm2": {
+          "default": 0.0,
+          "title": "Area Mm2",
+          "type": "number"
+        },
+        "nesting_depth": {
+          "default": 1,
+          "title": "Nesting Depth",
+          "type": "integer"
+        },
+        "status": {
+          "$ref": "#/$defs/Status",
+          "default": "estimated"
+        },
+        "confidence": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "polygon"
+      ],
+      "title": "LugRegion",
+      "type": "object"
+    },
+    "MaterialZone": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "polygon": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Polygon",
+          "type": "array"
+        },
+        "material": {
+          "title": "Material",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "location": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location"
+        },
+        "status": {
+          "$ref": "#/$defs/Status",
+          "default": "estimated"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Provenance"
+          },
+          "title": "Provenance",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "polygon",
+        "material"
+      ],
+      "title": "MaterialZone",
+      "type": "object"
+    },
+    "Meta": {
+      "additionalProperties": false,
+      "properties": {
+        "project_name": {
+          "default": "untitled",
+          "title": "Project Name",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceFile"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "size": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SizeSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "last_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Code"
+        },
+        "topline": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Topline"
+        },
+        "gender": {
+          "anyOf": [
+            {
+              "enum": [
+                "men",
+                "women",
+                "unisex",
+                "kids"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gender"
+        },
+        "foot_side": {
+          "default": "left",
+          "enum": [
+            "left",
+            "right"
+          ],
+          "title": "Foot Side",
+          "type": "string"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "confidential": {
+          "default": false,
+          "title": "Confidential",
+          "type": "boolean"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "tool_version": {
+          "default": "0.1.0",
+          "title": "Tool Version",
+          "type": "string"
+        }
+      },
+      "title": "Meta",
+      "type": "object"
+    },
+    "Method": {
+      "enum": [
+        "vector",
+        "ocr",
+        "llm",
+        "manual",
+        "derived",
+        "estimate"
+      ],
+      "title": "Method",
+      "type": "string"
+    },
+    "Outline": {
+      "additionalProperties": false,
+      "properties": {
+        "view_id": {
+          "title": "View Id",
+          "type": "string"
+        },
+        "points": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Points",
+          "type": "array"
+        },
+        "corner_indices": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Corner Indices",
+          "type": "array"
+        },
+        "measures": {
+          "$ref": "#/$defs/OutlineMeasures"
+        },
+        "status": {
+          "$ref": "#/$defs/Status",
+          "default": "estimated"
+        },
+        "confidence": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Provenance"
+          },
+          "title": "Provenance",
+          "type": "array"
+        }
+      },
+      "required": [
+        "view_id",
+        "points"
+      ],
+      "title": "Outline",
+      "type": "object"
+    },
+    "OutlineMeasures": {
+      "additionalProperties": false,
+      "properties": {
+        "overall_length": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "ball_width": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "ball_x": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "waist_width": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "waist_x": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "heel_width": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "heel_x": {
+          "$ref": "#/$defs/SpecValue"
+        }
+      },
+      "title": "OutlineMeasures",
+      "type": "object"
+    },
+    "ParsedCallout": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "typ": {
+          "default": false,
+          "title": "Typ",
+          "type": "boolean"
+        },
+        "negative": {
+          "default": false,
+          "title": "Negative",
+          "type": "boolean"
+        },
+        "keywords": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Keywords",
+          "type": "array"
+        },
+        "section_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Section Label"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        }
+      },
+      "title": "ParsedCallout",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "source_file": {
+          "title": "Source File",
+          "type": "string"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "location": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location"
+        },
+        "location_units": {
+          "default": "px",
+          "enum": [
+            "px",
+            "pt",
+            "mm"
+          ],
+          "title": "Location Units",
+          "type": "string"
+        },
+        "method": {
+          "$ref": "#/$defs/Method"
+        },
+        "confidence": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "source_file",
+        "method"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "ScaleMethod": {
+      "enum": [
+        "known_dimension",
+        "size_table",
+        "manual",
+        "derived",
+        "assumed"
+      ],
+      "title": "ScaleMethod",
+      "type": "string"
+    },
+    "Section": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "orientation": {
+          "default": "unknown",
+          "enum": [
+            "longitudinal",
+            "transverse",
+            "unknown"
+          ],
+          "title": "Orientation",
+          "type": "string"
+        },
+        "line_start": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line Start"
+        },
+        "line_end": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line End"
+        },
+        "line_path": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Line Path",
+          "type": "array"
+        },
+        "view_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "View Id"
+        },
+        "profile": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Profile",
+          "type": "array"
+        },
+        "profile_closed": {
+          "default": true,
+          "title": "Profile Closed",
+          "type": "boolean"
+        },
+        "measured": {
+          "additionalProperties": {
+            "$ref": "#/$defs/SpecValue"
+          },
+          "title": "Measured",
+          "type": "object"
+        },
+        "dimensions": {
+          "items": {
+            "$ref": "#/$defs/Dimension"
+          },
+          "title": "Dimensions",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/Status",
+          "default": "estimated"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Provenance"
+          },
+          "title": "Provenance",
+          "type": "array"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "title": "Section",
+      "type": "object"
+    },
+    "SideProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "view_id": {
+          "title": "View Id",
+          "type": "string"
+        },
+        "bottom_curve": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Bottom Curve",
+          "type": "array"
+        },
+        "top_curve": {
+          "anyOf": [
+            {
+              "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Top Curve"
+        },
+        "toe_spring": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "heel_lift": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "heel_stack": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "forefoot_stack": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "drop": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "heel_pitch_deg": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "rocker_apex_x": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "ground_side": {
+          "default": "auto",
+          "enum": [
+            "auto",
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ],
+          "title": "Ground Side",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/Status",
+          "default": "estimated"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Provenance"
+          },
+          "title": "Provenance",
+          "type": "array"
+        }
+      },
+      "required": [
+        "view_id",
+        "bottom_curve"
+      ],
+      "title": "SideProfile",
+      "type": "object"
+    },
+    "SizeSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "system": {
+          "$ref": "#/$defs/SizeSystem"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "raw": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw"
+        }
+      },
+      "required": [
+        "system",
+        "value"
+      ],
+      "title": "SizeSpec",
+      "type": "object"
+    },
+    "SizeSystem": {
+      "enum": [
+        "US_M",
+        "US_W",
+        "EU",
+        "UK",
+        "MM"
+      ],
+      "title": "SizeSystem",
+      "type": "string"
+    },
+    "SourceFile": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        },
+        "bytes": {
+          "title": "Bytes",
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "pdf",
+            "tiff",
+            "png",
+            "jpg",
+            "heic",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "pages": {
+          "default": 1,
+          "title": "Pages",
+          "type": "integer"
+        },
+        "confidential": {
+          "default": false,
+          "title": "Confidential",
+          "type": "boolean"
+        },
+        "page_classes": {
+          "items": {
+            "enum": [
+              "vector",
+              "raster",
+              "mixed",
+              "empty"
+            ],
+            "type": "string"
+          },
+          "title": "Page Classes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "sha256",
+        "bytes",
+        "kind"
+      ],
+      "title": "SourceFile",
+      "type": "object"
+    },
+    "SpecValue": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "unit": {
+          "default": "mm",
+          "title": "Unit",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/Status",
+          "default": "missing"
+        },
+        "confidence": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Provenance"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "raw": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw"
+        }
+      },
+      "title": "SpecValue",
+      "type": "object"
+    },
+    "Status": {
+      "enum": [
+        "confirmed",
+        "estimated",
+        "missing"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "Thicknesses": {
+      "additionalProperties": false,
+      "properties": {
+        "base_thickness": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "lug_depth": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "shank_lug_depth": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "wall_thickness": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "sidewall_thickness": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "flare_out": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "typical_feature_size": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "recess_depth": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "extras": {
+          "additionalProperties": {
+            "$ref": "#/$defs/SpecValue"
+          },
+          "title": "Extras",
+          "type": "object"
+        }
+      },
+      "title": "Thicknesses",
+      "type": "object"
+    },
+    "Tread": {
+      "additionalProperties": false,
+      "properties": {
+        "lugs": {
+          "items": {
+            "$ref": "#/$defs/LugRegion"
+          },
+          "title": "Lugs",
+          "type": "array"
+        },
+        "recesses": {
+          "items": {
+            "$ref": "#/$defs/LugRegion"
+          },
+          "title": "Recesses",
+          "type": "array"
+        },
+        "regions": {
+          "items": {
+            "$ref": "#/$defs/LugRegion"
+          },
+          "title": "Regions",
+          "type": "array"
+        },
+        "method": {
+          "default": "",
+          "title": "Method",
+          "type": "string"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "title": "Tread",
+      "type": "object"
+    },
+    "View": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/ViewType",
+          "default": "unknown"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "source_file": {
+          "title": "Source File",
+          "type": "string"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "bbox": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Bbox",
+          "type": "array"
+        },
+        "units": {
+          "default": "px",
+          "enum": [
+            "px",
+            "pt"
+          ],
+          "title": "Units",
+          "type": "string"
+        },
+        "transform": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Affine2D"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "classification_confidence": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Classification Confidence",
+          "type": "number"
+        },
+        "user_override": {
+          "default": false,
+          "title": "User Override",
+          "type": "boolean"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "source_file",
+        "bbox"
+      ],
+      "title": "View",
+      "type": "object"
+    },
+    "ViewScale": {
+      "additionalProperties": false,
+      "properties": {
+        "view_id": {
+          "title": "View Id",
+          "type": "string"
+        },
+        "mm_per_unit": {
+          "exclusiveMinimum": 0,
+          "title": "Mm Per Unit",
+          "type": "number"
+        },
+        "unit": {
+          "default": "px",
+          "enum": [
+            "px",
+            "pt"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "method": {
+          "$ref": "#/$defs/ScaleMethod"
+        },
+        "reference": {
+          "default": "",
+          "title": "Reference",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/Status",
+          "default": "estimated"
+        },
+        "confidence": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "view_id",
+        "mm_per_unit",
+        "method"
+      ],
+      "title": "ViewScale",
+      "type": "object"
+    },
+    "ViewType": {
+      "enum": [
+        "bottom",
+        "side_medial",
+        "side_lateral",
+        "side",
+        "section",
+        "top",
+        "detail",
+        "annotation",
+        "unknown"
+      ],
+      "title": "ViewType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": "1.1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "meta": {
+      "$ref": "#/$defs/Meta"
+    },
+    "scales": {
+      "items": {
+        "$ref": "#/$defs/ViewScale"
+      },
+      "title": "Scales",
+      "type": "array"
+    },
+    "views": {
+      "items": {
+        "$ref": "#/$defs/View"
+      },
+      "title": "Views",
+      "type": "array"
+    },
+    "outline": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Outline"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "side_profile": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SideProfile"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "sections": {
+      "items": {
+        "$ref": "#/$defs/Section"
+      },
+      "title": "Sections",
+      "type": "array"
+    },
+    "thicknesses": {
+      "$ref": "#/$defs/Thicknesses"
+    },
+    "tread": {
+      "$ref": "#/$defs/Tread"
+    },
+    "material_zones": {
+      "items": {
+        "$ref": "#/$defs/MaterialZone"
+      },
+      "title": "Material Zones",
+      "type": "array"
+    },
+    "logos": {
+      "items": {
+        "$ref": "#/$defs/Logo"
+      },
+      "title": "Logos",
+      "type": "array"
+    },
+    "callouts": {
+      "items": {
+        "$ref": "#/$defs/Callout"
+      },
+      "title": "Callouts",
+      "type": "array"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "confirmed": {
+      "default": false,
+      "title": "Confirmed",
+      "type": "boolean"
+    }
+  },
+  "title": "sole2cad spec 1.1.0",
+  "type": "object",
+  "$id": "https://sole2cad.local/schema/spec-1.1.0.json"
+}

@@ -1,0 +1,52 @@
+sole2cad - footwear outsole drawings -> CAD files for Rhino
+===========================================================
+
+Everything runs on YOUR computer. Nothing is uploaded, nothing is saved between runs.
+
+
+EASIEST: let your AI assistant set it up
+----------------------------------------
+Open this folder in Claude Code or Cursor and say:
+
+    "Set this project up and get it running for me."
+
+It will read AGENTS.md, check what your computer is missing, ask before
+installing anything, start the app, and show you how to use it.
+
+
+DO IT YOURSELF (Windows)
+------------------------
+1. Install uv once (it brings Python):  open PowerShell and run
+       winget install --id astral-sh.uv -e
+   Optional, reads text on drawings:
+       winget install --id UB-Mannheim.TesseractOCR -e
+2. Close PowerShell, open a new one in this folder, and run:
+       powershell -ExecutionPolicy Bypass -File .\start.ps1
+   The first run takes a few minutes. Your browser opens at
+   http://127.0.0.1:8765
+3. Something wrong? Run:
+       powershell -ExecutionPolicy Bypass -File .\doctor.ps1
+   It lists what is missing and how to fix it.
+
+
+DO IT YOURSELF (Mac)
+--------------------
+1. In Terminal:  brew install uv tesseract
+   (no Homebrew? curl -LsSf https://astral.sh/uv/install.sh | sh)
+2. In this folder:  bash ./start.sh
+   then open http://127.0.0.1:8765
+3. Check setup:  bash ./doctor.sh
+("Open in Rhino" is Windows-only; on Mac download the zip and open
+ sole2cad.3dm in Rhino.)
+
+
+USING IT
+--------
+Projects -> Create -> Upload your tech pack -> Extract -> check it on
+"Review & correct" (press "Estimate missing dimensions" if a red banner
+appears) -> Build 3D + exports -> Export -> Download zip / Open in Rhino.
+
+Stop it with Ctrl+C in the window that is running it. Stopping deletes
+that session's files, so download your zip first.
+
+More detail: README.md
